@@ -90,12 +90,45 @@ body {
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   border: 1px solid var(--border-color);
   background-color: var(--bg-card);
+  min-height: 140px;
+  height: auto !important;
+  word-wrap: break-word;
+  white-space: normal;
 }
 .menu-item-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 20px rgba(90, 110, 101, 0.05);
   border-color: var(--accent-sage);
 }
+.menu-item-card h4 {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* On-Screen Live Receipt Style */
+.live-receipt-container {
+  background-color: #E8E5DF;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.live-receipt-paper {
+  font-family: 'Space Mono', 'Courier New', Courier, monospace;
+  background-color: #FFFFFF;
+  color: #000000;
+  border: 1px solid #D1C9BC;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  max-width: 80mm;
+  margin: 0 auto;
+  padding: 12px;
+  font-size: 11px;
+  line-height: 1.35;
+  border-radius: 4px;
+}
+
 
 /* Print Styling for 80mm Thermal Receipt */
 @media print {

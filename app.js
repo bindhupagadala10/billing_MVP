@@ -577,14 +577,26 @@ function renderCart() {
   const container = document.getElementById("cart-items-container");
   container.innerHTML = "";
   
+  // Calculate total quantities and update active table header badge
+  const totalQty = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+  const badge = document.getElementById("active-table-item-count");
+  if (badge) {
+    if (totalQty > 0) {
+      badge.textContent = `${totalQty} Item${totalQty > 1 ? 's' : ''}`;
+      badge.classList.remove("hidden");
+    } else {
+      badge.classList.add("hidden");
+    }
+  }
+
   if (state.cart.length === 0) {
     container.innerHTML = `
-      <div class="flex flex-col items-center justify-center h-full py-16 text-center text-gray-400">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 stroke-current mb-3 opacity-60" fill="none" viewBox="0 0 24 24">
+      <div class="flex flex-col items-center justify-center h-full py-10 text-center text-gray-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 stroke-current mb-2 opacity-60" fill="none" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
         </svg>
-        <p class="text-sm font-medium">Cart is empty for Table ${activeTable}</p>
-        <p class="text-xs mt-1">Select items from the menu to build order.</p>
+        <p class="text-xs font-semibold">Cart is empty for Table ${activeTable}</p>
+        <p class="text-[10px] mt-0.5">Select dishes from the menu grid.</p>
       </div>
     `;
     
@@ -594,6 +606,7 @@ function renderCart() {
     document.getElementById("btn-clear-table").disabled = true;
     
     updateTotals(0);
+    updateReceiptPreview();
     return;
   }
   
@@ -609,25 +622,30 @@ function renderCart() {
     subtotal += itemTotal;
     
     const row = document.createElement("div");
-    row.className = "flex items-center justify-between py-3 border-b border-gray-100 last:border-b-0";
+    row.className = "flex flex-col py-3 border-b border-gray-100 last:border-b-0 gap-2";
     row.innerHTML = `
-      <div class="flex-1 pr-3">
-        <h5 class="font-medium text-sm text-gray-800 leading-tight">${item.name}</h5>
-        <span class="text-xs text-gray-500 font-medium">₹${item.price.toFixed(2)}</span>
+      <div class="flex justify-between items-start">
+        <div class="flex-1 pr-2">
+          <h5 class="font-bold text-sm text-gray-800 leading-snug">${item.name}</h5>
+          <span class="text-xs text-gray-400 font-medium">₹${item.price.toFixed(2)} each</span>
+        </div>
+        <div class="text-right whitespace-nowrap">
+          <span class="font-extrabold text-sm text-gray-800">₹${itemTotal.toFixed(2)}</span>
+        </div>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center justify-between">
+        <!-- Quantity Adjustment Controls -->
         <div class="flex items-center border border-gray-200 rounded-lg bg-gray-50 p-0.5">
-          <button onclick="decrementQuantity('${item.id}')" class="w-6 h-6 rounded flex items-center justify-center hover:bg-gray-200 text-gray-600 font-bold transition-all text-xs">-</button>
-          <span class="w-8 text-center text-xs font-semibold text-gray-700">${item.quantity}</span>
-          <button onclick="incrementQuantity('${item.id}')" class="w-6 h-6 rounded flex items-center justify-center hover:bg-gray-200 text-gray-600 font-bold transition-all text-xs">+</button>
+          <button onclick="decrementQuantity('${item.id}')" class="w-7 h-7 rounded-md flex items-center justify-center hover:bg-gray-200 text-gray-700 font-bold transition-all text-xs select-none">-</button>
+          <span class="w-7 text-center text-xs font-bold text-gray-800">${item.quantity}</span>
+          <button onclick="incrementQuantity('${item.id}')" class="w-7 h-7 rounded-md flex items-center justify-center hover:bg-gray-200 text-gray-700 font-bold transition-all text-xs select-none">+</button>
         </div>
-        <div class="w-16 text-right font-bold text-sm text-gray-800">
-          ₹${itemTotal.toFixed(2)}
-        </div>
-        <button onclick="removeItem('${item.id}')" class="text-gray-400 hover:text-red-600 transition-colors p-1" title="Remove item">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <!-- Trash Remove Button -->
+        <button onclick="removeItem('${item.id}')" class="text-red-500 hover:text-red-700 hover:bg-red-50 py-1 px-2 rounded-lg transition-all flex items-center gap-1 text-[11px] font-bold border border-transparent hover:border-red-100" title="Remove item">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
           </svg>
+          <span>Remove</span>
         </button>
       </div>
     `;
@@ -635,6 +653,7 @@ function renderCart() {
   });
   
   updateTotals(subtotal);
+  updateReceiptPreview();
 }
 
 // Calculate and Render Totals
@@ -650,6 +669,129 @@ function updateTotals(subtotal) {
   document.getElementById("calc-service").textContent = `₹${serviceCharge.toFixed(2)} (2%)`;
   document.getElementById("calc-tax").textContent = `₹${tax.toFixed(2)} (5%)`;
   document.getElementById("calc-total").textContent = `₹${grandTotal.toFixed(2)}`;
+}
+
+// Update On-Screen Live Receipt Preview Container
+function updateReceiptPreview() {
+  const state = getTableState(activeTable);
+  const preview = document.getElementById("live-receipt-preview");
+  if (!preview) return;
+  
+  if (state.cart.length === 0) {
+    preview.innerHTML = `
+      <div class="text-center py-10 text-gray-400 font-mono text-[10px] leading-relaxed">
+        [ NO ACTIVE ORDER ]<br><br>
+        Select items from the<br>
+        menu grid to populate<br>
+        the receipt preview
+      </div>
+    `;
+    return;
+  }
+  
+  const timestamp = new Date().toLocaleString("en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+  
+  preview.innerHTML = generateReceiptHtml(state, timestamp);
+}
+
+// Generate unified HTML for both live receipt preview and physical print layout
+function generateReceiptHtml(state, timestamp) {
+  const restaurantName = menuData.restaurant.name;
+  const address = menuData.restaurant.address;
+  const phone = menuData.restaurant.phone;
+  const taxPercent = menuData.restaurant.tax_percent;
+  const scPercent = menuData.restaurant.service_charge_percent;
+  const billId = getBillId(state);
+  
+  let itemsHtml = "";
+  let subtotal = 0;
+  
+  state.cart.forEach(item => {
+    const itemTotal = item.price * item.quantity;
+    subtotal += itemTotal;
+    itemsHtml += `
+      <tr>
+        <td colspan="3" style="font-weight: 700; padding-top: 4px;">${item.name}</td>
+      </tr>
+      <tr style="border-bottom: 1px dotted #E5E5E5;">
+        <td style="padding-left: 4px; font-size: 10px; color: #444;">${item.quantity} x ₹${item.price.toFixed(2)}</td>
+        <td></td>
+        <td class="text-right" style="font-weight: bold;">₹${itemTotal.toFixed(2)}</td>
+      </tr>
+    `;
+  });
+  
+  const serviceCharge = (subtotal * scPercent) / 100;
+  const tax = (subtotal * taxPercent) / 100;
+  const grandTotal = subtotal + serviceCharge + tax;
+  
+  return `
+    <div class="receipt-header" style="text-align: center; margin-bottom: 8px;">
+      <div class="receipt-title" style="font-size: 13px; font-weight: bold; text-transform: uppercase;">${restaurantName}</div>
+      <div class="receipt-details" style="font-size: 9px; color: #333; margin-top: 2px;">
+        ${address}<br>
+        Phone: ${phone}
+      </div>
+    </div>
+    
+    <div class="receipt-divider" style="border-top: 1px dashed #000; margin: 6px 0;"></div>
+    
+    <table style="width: 100%; font-size: 9px; line-height: 1.4; font-family: monospace;">
+      <tr>
+        <td><strong>Date:</strong> ${timestamp}</td>
+        <td class="text-right"><strong>Bill:</strong> ${billId}</td>
+      </tr>
+      <tr>
+        <td><strong>Table:</strong> Table ${activeTable}</td>
+        <td class="text-right"><strong>Type:</strong> ${state.revision > 0 ? 'REVISED' : 'ORIGINAL'}</td>
+      </tr>
+    </table>
+    
+    <div class="receipt-divider" style="border-top: 1px dashed #000; margin: 6px 0;"></div>
+    
+    <table class="receipt-table" style="width: 100%; font-size: 10px; border-collapse: collapse; font-family: monospace;">
+      <thead>
+        <tr style="border-bottom: 1px dashed #000;">
+          <th style="text-align: left; padding: 2px 0; font-size: 9px;">Item</th>
+          <th></th>
+          <th style="text-align: right; padding: 2px 0; font-size: 9px;">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${itemsHtml}
+      </tbody>
+    </table>
+    
+    <div class="receipt-divider" style="border-top: 1px dashed #000; margin: 6px 0;"></div>
+    
+    <table class="receipt-summary" style="width: 100%; font-size: 10px; font-family: monospace; line-height: 1.4;">
+      <tr>
+        <td>Subtotal</td>
+        <td class="text-right">₹${subtotal.toFixed(2)}</td>
+      </tr>
+      <tr>
+        <td>Service Charge (2%)</td>
+        <td class="text-right">₹${serviceCharge.toFixed(2)}</td>
+      </tr>
+      <tr>
+        <td>GST / Tax (5%)</td>
+        <td class="text-right">₹${tax.toFixed(2)}</td>
+      </tr>
+      <tr class="total-row" style="font-weight: bold; border-top: 1px dashed #000; border-bottom: 1px dashed #000; font-size: 11px;">
+        <td style="padding: 3px 0;">GRAND TOTAL</td>
+        <td class="text-right" style="padding: 3px 0; font-size: 12px;">₹${grandTotal.toFixed(2)}</td>
+      </tr>
+    </table>
+    
+    <div class="receipt-footer" style="text-align: center; margin-top: 12px; font-size: 9px; line-height: 1.3;">
+      <p style="margin: 1px 0;">Thank you for dining with us!</p>
+      <p style="margin: 1px 0;">Please visit again.</p>
+      <p style="font-size: 8px; color: #666; margin-top: 6px;">Powered by BiteBill POS MVP</p>
+    </div>
+  `;
 }
 
 // Clear Active Table
@@ -696,111 +838,16 @@ function triggerPrint(shouldAlert = true) {
   const state = getTableState(activeTable);
   if (state.cart.length === 0) return;
   
-  // Format Receipt Metadata
-  const restaurantName = menuData.restaurant.name;
-  const address = menuData.restaurant.address;
-  const phone = menuData.restaurant.phone;
-  const taxPercent = menuData.restaurant.tax_percent;
-  const scPercent = menuData.restaurant.service_charge_percent;
-  
-  // Generate Timestamps
   const timestamp = new Date().toLocaleString("en-IN", {
     dateStyle: "medium",
     timeStyle: "short"
   });
   
-  const billId = getBillId(state);
-  
-  // Build Cart Items HTML for Thermal Layout
-  let itemsHtml = "";
-  let subtotal = 0;
-  
-  state.cart.forEach(item => {
-    const itemTotal = item.price * item.quantity;
-    subtotal += itemTotal;
-    // Align name and price/quantity neatly on thermal paper
-    itemsHtml += `
-      <tr>
-        <td colspan="3" style="font-weight: 500;">${item.name}</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 4px; font-size: 10px;">${item.quantity} x ₹${item.price.toFixed(2)}</td>
-        <td></td>
-        <td class="text-right">₹${itemTotal.toFixed(2)}</td>
-      </tr>
-    `;
-  });
-  
-  const serviceCharge = (subtotal * scPercent) / 100;
-  const tax = (subtotal * taxPercent) / 100;
-  const grandTotal = subtotal + serviceCharge + tax;
-  
-  // Populate the hidden #thermal-receipt container
+  // Populate the hidden #thermal-receipt container with unified builder HTML
   const receiptContainer = document.getElementById("thermal-receipt");
-  receiptContainer.innerHTML = `
-    <div class="receipt-header">
-      <div class="receipt-title">${restaurantName}</div>
-      <div class="receipt-details">
-        ${address}<br>
-        Phone: ${phone}
-      </div>
-    </div>
-    
-    <div class="receipt-divider"></div>
-    
-    <table style="width: 100%; font-size: 10px; line-height: 1.4;">
-      <tr>
-        <td><strong>Date:</strong> ${timestamp}</td>
-        <td class="text-right"><strong>Bill No:</strong> ${billId}</td>
-      </tr>
-      <tr>
-        <td><strong>Table:</strong> Table ${activeTable}</td>
-        <td class="text-right"><strong>Status:</strong> ${state.revision > 0 ? 'REVISED' : 'ORIGINAL'}</td>
-      </tr>
-    </table>
-    
-    <div class="receipt-divider"></div>
-    
-    <table class="receipt-table">
-      <thead>
-        <tr>
-          <th style="width: 50%;">Item</th>
-          <th style="width: 10%;"></th>
-          <th style="width: 40%; text-align: right;">Amount</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${itemsHtml}
-      </tbody>
-    </table>
-    
-    <div class="receipt-divider"></div>
-    
-    <table class="receipt-summary">
-      <tr>
-        <td>Subtotal</td>
-        <td class="text-right">₹${subtotal.toFixed(2)}</td>
-      </tr>
-      <tr>
-        <td>Service Charge (2%)</td>
-        <td class="text-right">₹${serviceCharge.toFixed(2)}</td>
-      </tr>
-      <tr>
-        <td>GST / Tax (5%)</td>
-        <td class="text-right">₹${tax.toFixed(2)}</td>
-      </tr>
-      <tr class="total-row">
-        <td>GRAND TOTAL</td>
-        <td class="text-right">₹${grandTotal.toFixed(2)}</td>
-      </tr>
-    </table>
-    
-    <div class="receipt-footer">
-      <p>Thank you for dining with us!</p>
-      <p>Please visit again.</p>
-      <p style="font-size: 8px; margin-top: 5px;">Powered by BiteBill POS MVP</p>
-    </div>
-  `;
+  if (receiptContainer) {
+    receiptContainer.innerHTML = generateReceiptHtml(state, timestamp);
+  }
   
   // Set table state to printed
   state.printed = true;
@@ -815,3 +862,4 @@ function triggerPrint(shouldAlert = true) {
     window.print();
   }, 100);
 }
+
