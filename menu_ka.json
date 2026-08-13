@@ -1,0 +1,168 @@
+{
+  "restaurant": {
+    "name": "L Kitchen Addiction",
+    "address": "3rd floor, Jos Alukkas building, opp. Sampath Vinayaka Temple Road, Facor Layout, Asilmetta, Visakhapatnam, Andhra Pradesh 530003",
+    "phone": "077027 20401",
+    "tax_percent": 5.0,
+    "service_charge_percent": 2.0
+  },
+  "categories": [
+    {
+      "name": "Soups",
+      "items": [
+        {"id": "soup_1_v", "name": "Sweet Corn Soup (Veg)", "price": 140.00},
+        {"id": "soup_1_e", "name": "Sweet Corn Soup (Egg)", "price": 150.00},
+        {"id": "soup_1_c", "name": "Sweet Corn Soup (Chicken)", "price": 170.00},
+        {"id": "soup_2_v", "name": "Hot And Sour Soup (Veg)", "price": 140.00},
+        {"id": "soup_2_e", "name": "Hot And Sour Soup (Egg)", "price": 150.00},
+        {"id": "soup_2_c", "name": "Hot And Sour Soup (Chicken)", "price": 170.00},
+        {"id": "soup_3_v", "name": "Lemon Corriander Soup (Veg)", "price": 150.00},
+        {"id": "soup_3_e", "name": "Lemon Corriander Soup (Egg)", "price": 160.00},
+        {"id": "soup_3_c", "name": "Lemon Corriander Soup (Chicken)", "price": 180.00},
+        {"id": "soup_4_v", "name": "Mancho Soup (Veg)", "price": 140.00},
+        {"id": "soup_4_e", "name": "Mancho Soup (Egg)", "price": 150.00},
+        {"id": "soup_4_c", "name": "Mancho Soup (Chicken)", "price": 180.00}
+      ]
+    },
+    {
+      "name": "Starters",
+      "items": [
+        {"id": "st_1", "name": "Veg Manchuria", "price": 310.00},
+        {"id": "st_2", "name": "Veg Kheema Balls", "price": 325.00},
+        {"id": "st_3", "name": "Crispy Veg", "price": 315.00},
+        {"id": "st_4", "name": "Chilli Ghobi", "price": 310.00},
+        {"id": "st_5", "name": "Paneer Majestic", "price": 320.00},
+        {"id": "st_6", "name": "Green Paneer", "price": 330.00},
+        {"id": "st_7", "name": "Dragon Mushroom", "price": 320.00},
+        {"id": "st_8", "name": "Crispy Corn", "price": 315.00},
+        {"id": "st_9", "name": "Chilli Egg", "price": 320.00},
+        {"id": "st_10", "name": "Cashew Chicken Pakoda", "price": 365.00},
+        {"id": "st_11", "name": "Dragon Chicken", "price": 350.00},
+        {"id": "st_12", "name": "Chilli Chicken", "price": 350.00},
+        {"id": "st_13", "name": "Chicken Wings", "price": 350.00},
+        {"id": "st_14", "name": "Chicken Lollipops", "price": 350.00},
+        {"id": "st_15", "name": "Green Chicken", "price": 350.00},
+        {"id": "st_16", "name": "Popcorn Chicken", "price": 350.00},
+        {"id": "st_17", "name": "Pepper Fish", "price": 420.00},
+        {"id": "st_18", "name": "Fish Fingers", "price": 420.00},
+        {"id": "st_19", "name": "Chilli Fish", "price": 420.00},
+        {"id": "st_20", "name": "Chilli Prawns", "price": 430.00},
+        {"id": "st_21", "name": "Crispy Prawns", "price": 430.00}
+      ]
+    },
+    {
+      "name": "Chicken Main Course",
+      "items": [
+        {"id": "mc_ch_1", "name": "Raju Gari Kodi Pulao", "price": 450.00},
+        {"id": "mc_ch_2", "name": "Andhra Kodi Pulao", "price": 430.00},
+        {"id": "mc_ch_3", "name": "Chicken Dum Biryani", "price": 390.00},
+        {"id": "mc_ch_4", "name": "Chicken Fry Pulao", "price": 370.00},
+        {"id": "mc_ch_5", "name": "Chicken Fry", "price": 350.00},
+        {"id": "mc_ch_6", "name": "Chicken Curry", "price": 375.00},
+        {"id": "mc_ch_7", "name": "Ulavacharu Chicken Biryani", "price": 450.00},
+        {"id": "mc_ch_8", "name": "Chicken Chettinad", "price": 385.00},
+        {"id": "mc_ch_9", "name": "Chicken Ghee Roast", "price": 375.00},
+        {"id": "mc_ch_10", "name": "Gongura Chicken", "price": 375.00},
+        {"id": "mc_ch_11", "name": "Natukodi Pulusu", "price": 625.00}
+      ]
+    },
+    {
+      "name": "Mutton Main Course",
+      "items": [
+        {"id": "mc_mut_1", "name": "Ka Mutton Biriyani", "price": 500.00},
+        {"id": "mc_mut_2", "name": "Mutton Pulao", "price": 500.00},
+        {"id": "mc_mut_3", "name": "Mutton Fry Pulao", "price": 455.00},
+        {"id": "mc_mut_4", "name": "Mutton Fry", "price": 450.00},
+        {"id": "mc_mut_5", "name": "Gongura Mutton", "price": 460.00},
+        {"id": "mc_mut_6", "name": "Mutton Curry", "price": 490.00},
+        {"id": "mc_mut_7", "name": "Mutton Ghee Roast", "price": 470.00}
+      ]
+    },
+    {
+      "name": "Prawn & Crab Main Course",
+      "items": [
+        {"id": "mc_pc_1", "name": "Prawn Fry Pulao", "price": 440.00},
+        {"id": "mc_pc_2", "name": "Prawn Fry / Iguru", "price": 430.00},
+        {"id": "mc_pc_3", "name": "Gongura Prawn", "price": 450.00},
+        {"id": "mc_pc_4", "name": "Bhimvaram Royyala Pulao", "price": 450.00},
+        {"id": "mc_pc_5", "name": "Schezwan Sea Food Fried Rice / Noodles", "price": 420.00},
+        {"id": "mc_pc_6", "name": "Crab Fry", "price": 470.00},
+        {"id": "mc_pc_7", "name": "King Crab Fry", "price": 600.00}
+      ]
+    },
+    {
+      "name": "Fish Main Course",
+      "items": [
+        {"id": "mc_f_1", "name": "Konam Fish Fry (2 pcs)", "price": 600.00},
+        {"id": "mc_f_2", "name": "Pomfret Fish Fry (1 fish)", "price": 580.00},
+        {"id": "mc_f_3", "name": "Cheruvu Chepa Fry", "price": 425.00},
+        {"id": "mc_f_4", "name": "Nellore Chepala Pulusu", "price": 460.00},
+        {"id": "mc_f_5", "name": "Guntur Chepala Pulusu", "price": 420.00},
+        {"id": "mc_f_6", "name": "Vanjaram Fry", "price": 700.00}
+      ]
+    },
+    {
+      "name": "Veg & Egg Rice & Curries",
+      "items": [
+        {"id": "ve_1", "name": "Vegetable Pulao", "price": 320.00},
+        {"id": "ve_2", "name": "Coconut Rice", "price": 300.00},
+        {"id": "ve_3", "name": "Paneer Biryani", "price": 360.00},
+        {"id": "ve_4", "name": "Veg Fried Rice", "price": 240.00},
+        {"id": "ve_5", "name": "Mushroom Capsicum Fried Rice", "price": 260.00},
+        {"id": "ve_6", "name": "Egg Fried Rice", "price": 280.00},
+        {"id": "ve_7", "name": "Egg Noodles", "price": 280.00},
+        {"id": "ve_8", "name": "Plain Pulao Rice", "price": 255.00},
+        {"id": "ve_9", "name": "Special Curd Rice", "price": 195.00},
+        {"id": "ve_10", "name": "White Rice", "price": 160.00},
+        {"id": "ve_11", "name": "Aloo Fry", "price": 300.00},
+        {"id": "ve_12", "name": "Aloo Kurma", "price": 300.00},
+        {"id": "ve_13", "name": "Paneer Curry", "price": 335.00},
+        {"id": "ve_14", "name": "Paneer Butter Masala", "price": 335.00},
+        {"id": "ve_15", "name": "Kadai Mushroom", "price": 325.00},
+        {"id": "ve_16", "name": "Mixed Vegetable Curry", "price": 375.00},
+        {"id": "ve_17", "name": "Guthhuvankay Curry", "price": 325.00},
+        {"id": "ve_18", "name": "Egg Pulusu", "price": 300.00},
+        {"id": "ve_19", "name": "Egg Ulli Iguru", "price": 300.00},
+        {"id": "ve_20", "name": "Masala Egg Slices (3 eggs)", "price": 220.00}
+      ]
+    },
+    {
+      "name": "Pre Order Menu",
+      "items": [
+        {"id": "po_1", "name": "Chitti Garelu (10 nos)", "price": 250.00},
+        {"id": "po_2", "name": "Ragi Sangati (2 nos)", "price": 250.00},
+        {"id": "po_3", "name": "Thalakaya Koora", "price": 625.00}
+      ]
+    },
+    {
+      "name": "Extras & Beverages",
+      "items": [
+        {"id": "ex_1", "name": "Phulka (1 no)", "price": 40.00},
+        {"id": "ex_2", "name": "Curd or Raita", "price": 40.00},
+        {"id": "bev_1", "name": "Thumbs Up", "price": 45.00},
+        {"id": "bev_2", "name": "Coke", "price": 45.00},
+        {"id": "bev_3", "name": "Sprite", "price": 45.00},
+        {"id": "bev_4", "name": "Soft Drink", "price": 45.00},
+        {"id": "bev_5", "name": "Fresh Lime Soda", "price": 85.00},
+        {"id": "bev_6", "name": "Virgin Mojito", "price": 135.00},
+        {"id": "bev_7", "name": "Blue Curacao", "price": 135.00}
+      ]
+    },
+    {
+      "name": "Desserts & Ice Creams",
+      "items": [
+        {"id": "ds_1", "name": "Vanilla", "price": 100.00},
+        {"id": "ds_2", "name": "Oreo Ice Cream", "price": 110.00},
+        {"id": "ds_3", "name": "Nutella Ice Cream", "price": 140.00},
+        {"id": "ds_4", "name": "Kit Kat Ice Cream", "price": 150.00},
+        {"id": "ds_5", "name": "Blueberry Ice Cream", "price": 170.00},
+        {"id": "ds_6", "name": "Biscoff Ice Cream", "price": 185.00},
+        {"id": "ds_7", "name": "Ferrero Rocher Ice Cream", "price": 200.00},
+        {"id": "ds_8", "name": "Mango Ice Cream", "price": 200.00},
+        {"id": "ds_9", "name": "Chocolava", "price": 85.00},
+        {"id": "ds_10", "name": "Chocolava with Vanilla", "price": 150.00},
+        {"id": "ds_11", "name": "Nutella Brownie", "price": 110.00}
+      ]
+    }
+  ]
+}

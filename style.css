@@ -1,0 +1,199 @@
+/* L Kitchen Addiction POS - style.css */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg-warm-cream: #FBF9F5;
+  --bg-card: #FFFFFF;
+  --accent-sage: #5A6E65;
+  --accent-sage-hover: #495A52;
+  --accent-sage-dark: #3A4B43;
+  --accent-sage-light: #ECEFEF;
+  --accent-cream-dark: #F3EFE9;
+  --border-color: #E6E1D8;
+  --text-dark: #2F2E2C;
+  --text-muted: #797670;
+  
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-dark);
+}
+
+body {
+  background-color: var(--bg-warm-cream);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-warm-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-sage);
+}
+
+/* Smooth Transitions & Micro-interactions */
+.btn-primary {
+  background-color: var(--accent-sage);
+  color: white;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-primary:hover {
+  background-color: var(--accent-sage-hover);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.table-btn {
+  transition: all 0.2s ease;
+}
+.table-btn.active {
+  background-color: var(--accent-sage);
+  color: white;
+  border-color: var(--accent-sage);
+  box-shadow: 0 4px 12px rgba(90, 110, 101, 0.2);
+}
+.table-btn.occupied {
+  border-color: #DCAE96;
+  background-color: #FDF5F1;
+  color: #C06030;
+}
+.table-btn.occupied.active {
+  background-color: #C06030;
+  color: white;
+  border-color: #C06030;
+  box-shadow: 0 4px 12px rgba(192, 96, 48, 0.2);
+}
+
+.menu-category-btn {
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+.menu-category-btn.active {
+  background-color: var(--accent-sage-light);
+  color: var(--accent-sage-dark);
+  font-weight: 600;
+  border-color: var(--accent-sage);
+}
+
+.menu-item-card {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+}
+.menu-item-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(90, 110, 101, 0.05);
+  border-color: var(--accent-sage);
+}
+
+/* Print Styling for 80mm Thermal Receipt */
+@media print {
+  /* Hide all screen interface elements */
+  html, body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: 'Space Mono', 'Courier New', Courier, monospace !important;
+    width: 80mm !important;
+  }
+  
+  body > * {
+    display: none !important;
+  }
+  
+  #thermal-receipt {
+    display: block !important;
+    width: 80mm !important;
+    padding: 4mm !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+
+  .receipt-divider {
+    border-top: 1px dashed #000000 !important;
+    margin: 6px 0 !important;
+    height: 0 !important;
+  }
+
+  .receipt-header {
+    text-align: center !important;
+    margin-bottom: 12px !important;
+  }
+
+  .receipt-title {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    margin-bottom: 2px !important;
+  }
+
+  .receipt-details {
+    font-size: 10px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .receipt-table {
+    width: 100% !important;
+    margin: 8px 0 !important;
+    font-size: 11px !important;
+    border-collapse: collapse !important;
+  }
+
+  .receipt-table th {
+    text-align: left !important;
+    border-bottom: 1px dashed #000000 !important;
+    padding: 3px 0 !important;
+    font-weight: bold !important;
+  }
+
+  .receipt-table td {
+    padding: 4px 0 !important;
+    vertical-align: top !important;
+  }
+
+  .receipt-table .text-right {
+    text-align: right !important;
+  }
+
+  .receipt-summary {
+    width: 100% !important;
+    font-size: 11px !important;
+    margin-top: 6px !important;
+  }
+
+  .receipt-summary td {
+    padding: 2px 0 !important;
+  }
+
+  .receipt-summary .total-row {
+    font-weight: bold !important;
+    font-size: 13px !important;
+    border-top: 1px dashed #000000 !important;
+    border-bottom: 1px dashed #000000 !important;
+  }
+
+  .receipt-footer {
+    text-align: center !important;
+    margin-top: 15px !important;
+    font-size: 10px !important;
+  }
+}
+
+/* Ensure receipt is hidden during normal screen viewing */
+#thermal-receipt {
+  display: none;
+}
